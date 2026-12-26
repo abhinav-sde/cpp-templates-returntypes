@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#06080e" />
+  <meta name="description" content="Graph Traversal Templates (BFS &amp; DFS)" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Outfit:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/site.css" />
+  <title>Graph Traversal Templates (BFS &amp; DFS) — C++ Templates</title>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand-link" href="../../index.html">
+        <span class="brand-logo-icon" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-title">C++ Templates</span>
+          <span class="brand-tagline">Return types · DSA templates</span>
+        </span>
+      </a>
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a class="nav-link" href="../../tracks/overview/index.html" title="Overview">T1</a></li><li><a class="nav-link" href="../../tracks/returntype-in-c/index.html" title="ReturnType in C++">T2</a></li><li><a class="nav-link active" href="../../tracks/templates/index.html" title="templates">T3</a></li>
+          <li><a class="nav-link" href="../../guide.html">Guide</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="search-trigger-btn" type="button" data-open-search aria-label="Search notes">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="search-label">Search</span>
+          <kbd class="search-kbd">Ctrl K</kbd>
+        </button>
+        <button id="mobile-nav-toggle" class="mobile-nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div id="mobile-nav-backdrop" class="mobile-nav-backdrop" hidden></div>
+  <nav id="mobile-nav-panel" class="mobile-nav-panel" hidden>
+    <div class="mobile-nav-header">
+      <span>Navigate</span>
+      <button id="mobile-nav-close" class="mobile-nav-close" type="button" aria-label="Close menu">✕</button>
+    </div>
+    <ul class="mobile-nav-links">
+      <li><a class="mobile-nav-link" href="../../index.html">Home</a></li>
+      <li><a class="mobile-nav-link" href="../../tracks/overview/index.html">Overview</a></li><li><a class="mobile-nav-link" href="../../tracks/returntype-in-c/index.html">ReturnType in C++</a></li><li><a class="mobile-nav-link active" href="../../tracks/templates/index.html">templates</a></li>
+      <li><a class="mobile-nav-link" href="../../guide.html">Guide</a></li>
+    </ul>
+  </nav>
+  <main class="wrap">
+    <p class="breadcrumb-nav"><a href="../../index.html">Home</a> / <a href="../../tracks/templates/index.html">templates</a> / <span>Graph Traversal Templates (BFS &amp; DFS)</span></p>
+        <article class="prose"><h1 id="graph-traversal-templates-bfs-dfs">Graph Traversal Templates (BFS &amp; DFS)</h1>
+<p>These are the most common patterns used for exploring graphs and grids in DSA.</p>
+<h2 id="1-bfs-breadth-first-search">1. BFS (Breadth-First Search)</h2>
+<p>BFS is perfect for finding the shortest path in an unweighted graph.</p>
+<h3 id="standard-bfs-adjacency-list">Standard BFS (Adjacency List)</h3>
+<pre><code>void bfs(int start, vector&lt;vector&lt;int&gt;&gt;&amp; adj, vector&lt;bool&gt;&amp; visited) {
+    queue&lt;int&gt; q;
+    
+    q.push(start);
+    visited[start] = true;
+
+    while(!q.empty()) {
+        int node = q.front();
+        q.pop();
+
+        cout &lt;&lt; node &lt;&lt; &quot; &quot;;
+
+        for(int neighbor : adj[node]) {
+            if(!visited[neighbor]) {
+                visited[neighbor] = true;
+                q.push(neighbor);
+            }
+        }
+    }
+}</code></pre>
+<h3 id="bfs-returning-traversal-order">BFS Returning Traversal Order</h3>
+<pre><code>vector&lt;int&gt; bfs(int start, vector&lt;vector&lt;int&gt;&gt;&amp; adj) {
+    vector&lt;int&gt; result;
+    vector&lt;bool&gt; visited(adj.size(), false);
+    queue&lt;int&gt; q;
+
+    q.push(start);
+    visited[start] = true;
+
+    while(!q.empty()) {
+        int node = q.front();
+        q.pop();
+        result.push_back(node);
+
+        for(int neighbor : adj[node]) {
+            if(!visited[neighbor]) {
+                visited[neighbor] = true;
+                q.push(neighbor);
+            }
+        }
+    }
+    return result;
+}</code></pre>
+<p><strong>Return Type:</strong> <code>vector&lt;int&gt;</code></p>
+<hr />
+<h2 id="2-dfs-depth-first-search">2. DFS (Depth-First Search)</h2>
+<p>DFS is commonly used for exhaustive search, topological sort, and detecting cycles.</p>
+<h3 id="standard-recursive-dfs">Standard Recursive DFS</h3>
+<pre><code>void dfs(int node, vector&lt;vector&lt;int&gt;&gt;&amp; adj, vector&lt;bool&gt;&amp; visited) {
+    visited[node] = true;
+    cout &lt;&lt; node &lt;&lt; &quot; &quot;;
+
+    for(int neighbor : adj[node]) {
+        if(!visited[neighbor]) {
+            dfs(neighbor, adj, visited);
+        }
+    }
+}</code></pre>
+<h3 id="dfs-returning-traversal-order">DFS Returning Traversal Order</h3>
+<pre><code>void dfsHelper(int node, vector&lt;vector&lt;int&gt;&gt;&amp; adj, 
+               vector&lt;bool&gt;&amp; visited, vector&lt;int&gt;&amp; result) {
+    
+    visited[node] = true;
+    result.push_back(node);
+
+    for(int neighbor : adj[node]) {
+        if(!visited[neighbor]) {
+            dfsHelper(neighbor, adj, visited, result);
+        }
+    }
+}
+
+vector&lt;int&gt; dfs(int start, vector&lt;vector&lt;int&gt;&gt;&amp; adj) {
+    vector&lt;bool&gt; visited(adj.size(), false);
+    vector&lt;int&gt; result;
+    dfsHelper(start, adj, visited, result);
+    return result;
+}</code></pre>
+<hr />
+<h2 id="3-dfs-on-grid-matrix">3. DFS on Grid (Matrix)</h2>
+<p>Critical for problems like &quot;Number of Islands&quot;, &quot;Flood Fill&quot;, or finding connected components in a matrix.</p>
+<pre><code>void dfs(int r, int c, vector&lt;vector&lt;int&gt;&gt;&amp; grid,
+         vector&lt;vector&lt;bool&gt;&gt;&amp; visited) {
+
+    int n = grid.size();
+    int m = grid[0].size();
+
+    visited[r][c] = true;
+
+    // Direction vectors for 4-directional move
+    int dr[4] = {-1, 1, 0, 0};
+    int dc[4] = {0, 0, -1, 1};
+
+    for(int i = 0; i &lt; 4; i++) {
+        int nr = r + dr[i];
+        int nc = c + dc[i];
+
+        if(nr &gt;= 0 &amp;&amp; nc &gt;= 0 &amp;&amp; nr &lt; n &amp;&amp; nc &lt; m
+           &amp;&amp; !visited[nr][nc]
+           &amp;&amp; grid[nr][nc] == 1) { // grid[nr][nc] == 1 signifies valid path/island
+            dfs(nr, nc, grid, visited);
+        }
+    }
+}</code></pre></article>
+        <div class="pager">
+          <a href="../returntype-in-c-voidtype/index.html">← Returning Nothing (Void Type)</a>
+          <a href="../templates-searchandpointers/index.html">Search and Pointer Templates →</a>
+        </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><p>C++ Templates is a study series. Open a track, read the notes, then practice the questions aloud.</p></div>
+  </footer>
+  <div id="search-modal" class="search-modal-backdrop" aria-hidden="true">
+    <div class="search-modal-panel">
+      <div class="search-input-wrapper">
+        <input id="search-input" class="search-input" type="text" placeholder="Search notes, tracks, questions…" />
+        <kbd class="search-kbd" id="search-close-btn">ESC</kbd>
+      </div>
+      <div id="search-results" class="search-results-list"></div>
+    </div>
+  </div>
+  <script>window.SITE_SEARCH = [{"title":"C++ Templates & Return Types for DSA","track":"Overview","text":"# C++ Templates & Return Types for DSA Welcome to the C++ Templates and Return Types repository. This guide covers the return types and coding templates used while solving DSA prob","url":"../readme/index.html"},{"title":"Custom Structs and Pointers","track":"ReturnType in C++","text":"# Custom Structs and Pointers In DSA, returning pointers to custom structs is essential for problems involving Linked Lists and Trees. ## 1. Custom Struct (`Node`) Defining a stand","url":"../returntype-in-c-custompointers/index.html"},{"title":"Linear Containers and Strings","track":"ReturnType in C++","text":"# Linear Containers and Strings Documentation for returning strings and other linear data structures in C++. ## 1. Returning `string` Very common in string manipulation, parsing, a","url":"../returntype-in-c-linearcontainers/index.html"},{"title":"Returning Maps and Unordered Maps","track":"ReturnType in C++","text":"# Returning Maps and Unordered Maps Maps are used when a function needs to return a frequency count or a mapping between two sets of values. ## 1. Returning `unordered_map<T1, T2>`","url":"../returntype-in-c-maps/index.html"},{"title":"Returning Pairs and Vectors of Pairs","track":"ReturnType in C++","text":"# Returning Pairs and Vectors of Pairs Pairs are useful for grouping two related values together without creating a custom struct. ## 1. Returning a Pair (`pair<T1, T2>`) Used when","url":"../returntype-in-c-pairs/index.html"},{"title":"Basic Primitive Return Types","track":"ReturnType in C++","text":"# Basic Primitive Return Types Primitive types are the building blocks of C++ programming. They are simple, lightweight, and used for returning single values. ## 1. Return Integer ","url":"../returntype-in-c-primitivetypes/index.html"},{"title":"Returning Sets in C++","track":"ReturnType in C++","text":"# Returning Sets in C++ Sets are used when you need to return a collection of unique elements, either ordered or unordered. ## 1. Returning `set<T>` Used when you need the returned","url":"../returntype-in-c-sets/index.html"},{"title":"C++ Function Return Types for DSA","track":"ReturnType in C++","text":"# C++ Function Return Types for DSA This directory contains a comprehensive guide to understanding and using various function return types in C++ for Data Structures and Algorithms","url":"../returntype-in-c-summary/index.html"},{"title":"Returning Vectors in C++","track":"ReturnType in C++","text":"# Returning Vectors in C++ Vectors are the most commonly used dynamic array structures in C++ DSA problems. They allow returning multiple elements efficiently. ## 1. Returning 1D V","url":"../returntype-in-c-vectors/index.html"},{"title":"Returning Nothing (Void Type)","track":"ReturnType in C++","text":"# Returning Nothing (Void Type) The `void` keyword is used when a function performs an action but doesn't need to return a value to the caller. ## 1. The `void` Return Type Commonl","url":"../returntype-in-c-voidtype/index.html"},{"title":"Graph Traversal Templates (BFS & DFS)","track":"templates","text":"# Graph Traversal Templates (BFS & DFS) These are the most common patterns used for exploring graphs and grids in DSA. ## 1. BFS (Breadth-First Search) BFS is perfect for finding t","url":"./index.html"},{"title":"Search and Pointer Templates","track":"templates","text":"# Search and Pointer Templates Commonly used for efficient searching and linear array manipulations. ## 1. Binary Search Template Used on sorted arrays to find an element in $O(\\lo","url":"../templates-searchandpointers/index.html"},{"title":"Sliding Window and Prefix Sum Templates","track":"templates","text":"# Sliding Window and Prefix Sum Templates Essential patterns for optimizing range queries and subarray computations. ## 1. Sliding Window Template Ideal for subarray problems where","url":"../templates-slidingwindowprefixsum/index.html"}];</script>
+  <script src="../../assets/site.js"></script>
+</body>
+</html>

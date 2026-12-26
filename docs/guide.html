@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#06080e" />
+  <meta name="description" content="This series fixes the C++ signatures and templates that keep DSA solutions correct and fast." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Outfit:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/site.css" />
+  <title>How to read — C++ Templates</title>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand-link" href="./index.html">
+        <span class="brand-logo-icon" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-title">C++ Templates</span>
+          <span class="brand-tagline">Return types · DSA templates</span>
+        </span>
+      </a>
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a class="nav-link" href="./tracks/overview/index.html" title="Overview">T1</a></li><li><a class="nav-link" href="./tracks/returntype-in-c/index.html" title="ReturnType in C++">T2</a></li><li><a class="nav-link" href="./tracks/templates/index.html" title="templates">T3</a></li>
+          <li><a class="nav-link active" href="./guide.html">Guide</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="search-trigger-btn" type="button" data-open-search aria-label="Search notes">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="search-label">Search</span>
+          <kbd class="search-kbd">Ctrl K</kbd>
+        </button>
+        <button id="mobile-nav-toggle" class="mobile-nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div id="mobile-nav-backdrop" class="mobile-nav-backdrop" hidden></div>
+  <nav id="mobile-nav-panel" class="mobile-nav-panel" hidden>
+    <div class="mobile-nav-header">
+      <span>Navigate</span>
+      <button id="mobile-nav-close" class="mobile-nav-close" type="button" aria-label="Close menu">✕</button>
+    </div>
+    <ul class="mobile-nav-links">
+      <li><a class="mobile-nav-link" href="./index.html">Home</a></li>
+      <li><a class="mobile-nav-link" href="./tracks/overview/index.html">Overview</a></li><li><a class="mobile-nav-link" href="./tracks/returntype-in-c/index.html">ReturnType in C++</a></li><li><a class="mobile-nav-link" href="./tracks/templates/index.html">templates</a></li>
+      <li><a class="mobile-nav-link" href="./guide.html">Guide</a></li>
+    </ul>
+  </nav>
+  <main class="wrap">
+    <p class="kicker">How to read</p><div class="page-banner"><h1>Read the tracks in order</h1><p class="dek">This series fixes the C++ signatures and templates that keep DSA solutions correct and fast.</p></div><article class="prose"><h1 id="c-templates-return-types-for-dsa">C++ Templates &amp; Return Types for DSA</h1>
+<p>Welcome to the C++ Templates and Return Types repository. This guide covers the return types and coding templates used while solving DSA problems in C++.</p>
+<h2 id="table-of-contents">Table of Contents</h2>
+<h3 id="1-why-return-types-matter">1. Why Return Types Matter</h3>
+<ul>
+<li>1.1 <a href="#11-why-choose-the-return-type-carefully">Why choose the return type carefully?</a></li>
+<li>1.2 <a href="#12-return-by-value-vs-in-place-update">Return by value vs in-place update</a></li>
+</ul>
+<h3 id="2-common-return-types">2. Common Return Types</h3>
+<ul>
+<li>2.1 <a href="#21-primitive-types">Primitive types</a></li>
+<li>2.2 <a href="#22-vectors-and-nested-vectors">Vectors and nested vectors</a></li>
+<li>2.3 <a href="#23-pairs-and-tuples">Pairs and tuples</a></li>
+<li>2.4 <a href="#24-maps-and-sets">Maps and sets</a></li>
+<li>2.5 <a href="#25-linear-containers">Linear containers</a></li>
+<li>2.6 <a href="#26-pointers-nodes-and-void">Pointers, nodes, and void</a></li>
+</ul>
+<h3 id="3-coding-templates">3. Coding Templates</h3>
+<ul>
+<li>3.1 <a href="#31-graph-traversal">Graph traversal</a></li>
+<li>3.2 <a href="#32-binary-search-and-two-pointers">Binary search and two pointers</a></li>
+<li>3.3 <a href="#33-sliding-window-and-prefix-sum">Sliding window and prefix sum</a></li>
+</ul>
+<h3 id="4-study-tracks-in-this-repo">4. Study Tracks in This Repo</h3>
+<ul>
+<li>4.1 <a href="#41-topic-index">Topic index</a></li>
+</ul>
+<hr />
+<h2 id="1-why-return-types-matter">1. Why Return Types Matter</h2>
+<h3 id="1-1-why-choose-the-return-type-carefully">1.1 Why choose the return type carefully?</h3>
+<ul>
+<li>The signature is part of the contract with the caller and with online judges.</li>
+<li>The right type avoids extra copies, overflow, and ambiguous results.</li>
+</ul>
+<h3 id="1-2-return-by-value-vs-in-place-update">1.2 Return by value vs in-place update</h3>
+<ul>
+<li>Return a new result when the caller needs the original input unchanged.</li>
+<li>Update in place when the problem allows mutation and extra memory is costly.</li>
+<li>Use references for large outputs only when the ownership story is clear.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<hr />
+<h2 id="2-common-return-types">2. Common Return Types</h2>
+<h3 id="2-1-primitive-types">2.1 Primitive types</h3>
+<ul>
+<li><code>int</code>, <code>long long</code>, <code>bool</code>, <code>char</code>, <code>double</code>.</li>
+<li>Use <code>long long</code> when sums or products can exceed 32-bit range.</li>
+</ul>
+<h3 id="2-2-vectors-and-nested-vectors">2.2 Vectors and nested vectors</h3>
+<ul>
+<li><code>vector&lt;int&gt;</code> for lists, <code>vector&lt;vector&lt;int&gt;&gt;</code> for grids and adjacency lists.</li>
+<li>Reserve capacity when the size is known to avoid repeated reallocations.</li>
+</ul>
+<h3 id="2-3-pairs-and-tuples">2.3 Pairs and tuples</h3>
+<ul>
+<li><code>pair&lt;int,int&gt;</code> for coordinates, ranges, or two related answers.</li>
+<li><code>vector&lt;pair&lt;int,int&gt;&gt;</code> for edge lists and interval lists.</li>
+</ul>
+<h3 id="2-4-maps-and-sets">2.4 Maps and sets</h3>
+<ul>
+<li><code>unordered_map</code> / <code>unordered_set</code> for average O(1) lookup.</li>
+<li><code>map</code> / <code>set</code> when you need sorted order or lower_bound.</li>
+</ul>
+<h3 id="2-5-linear-containers">2.5 Linear containers</h3>
+<ul>
+<li><code>string</code> for text results.</li>
+<li><code>stack</code>, <code>queue</code>, and <code>priority_queue</code> are usually working structures inside the function, then you return a vector or scalar.</li>
+</ul>
+<h3 id="2-6-pointers-nodes-and-void">2.6 Pointers, nodes, and void</h3>
+<ul>
+<li>Linked-list and tree problems often return <code>Node<em></code> or <code>TreeNode</em></code>.</li>
+<li><code>void</code> is correct when the problem asks you to mutate the input.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<hr />
+<h2 id="3-coding-templates">3. Coding Templates</h2>
+<h3 id="3-1-graph-traversal">3.1 Graph traversal</h3>
+<ul>
+<li>BFS for unweighted shortest path.</li>
+<li>DFS for connectivity, cycles, and topological exploration.</li>
+<li>See <a href="./templates/GraphTraversal.md">templates/GraphTraversal.md</a>.</li>
+</ul>
+<h3 id="3-2-binary-search-and-two-pointers">3.2 Binary search and two pointers</h3>
+<ul>
+<li>Binary search needs a monotonic predicate.</li>
+<li>Two pointers work on sorted arrays, palindromes, and partitioning.</li>
+<li>See <a href="./templates/SearchAndPointers.md">templates/SearchAndPointers.md</a>.</li>
+</ul>
+<h3 id="3-3-sliding-window-and-prefix-sum">3.3 Sliding window and prefix sum</h3>
+<ul>
+<li>Sliding window maintains a valid range while moving left and right.</li>
+<li>Prefix sums answer range-sum queries in O(1) after O(n) prep.</li>
+<li>See <a href="./templates/SlidingWindowPrefixSum.md">templates/SlidingWindowPrefixSum.md</a>.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<hr />
+<h2 id="4-study-tracks-in-this-repo">4. Study Tracks in This Repo</h2>
+<h3 id="4-1-topic-index">4.1 Topic index</h3>
+<ul>
+<li><a href="./ReturnType%20in%20C++/Summary.md">Return types summary</a></li>
+<li><a href="./ReturnType%20in%20C++/PrimitiveTypes.md">Primitive types</a></li>
+<li><a href="./ReturnType%20in%20C++/Vectors.md">Vectors</a></li>
+<li><a href="./ReturnType%20in%20C++/Pairs.md">Pairs</a></li>
+<li><a href="./ReturnType%20in%20C++/Maps.md">Maps</a></li>
+<li><a href="./ReturnType%20in%20C++/Sets.md">Sets</a></li>
+<li><a href="./ReturnType%20in%20C++/LinearContainers.md">Linear containers</a></li>
+<li><a href="./ReturnType%20in%20C++/CustomPointers.md">Pointers</a></li>
+<li><a href="./ReturnType%20in%20C++/VoidType.md">Void</a></li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<hr />
+<p>Personal Project by Abhinav Jha</p></article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><p>C++ Templates is a study series. Open a track, read the notes, then practice the questions aloud.</p></div>
+  </footer>
+  <div id="search-modal" class="search-modal-backdrop" aria-hidden="true">
+    <div class="search-modal-panel">
+      <div class="search-input-wrapper">
+        <input id="search-input" class="search-input" type="text" placeholder="Search notes, tracks, questions…" />
+        <kbd class="search-kbd" id="search-close-btn">ESC</kbd>
+      </div>
+      <div id="search-results" class="search-results-list"></div>
+    </div>
+  </div>
+  <script>window.SITE_SEARCH = [{"title":"C++ Templates & Return Types for DSA","track":"Overview","text":"# C++ Templates & Return Types for DSA Welcome to the C++ Templates and Return Types repository. This guide covers the return types and coding templates used while solving DSA prob","url":"./notes/readme/index.html"},{"title":"Custom Structs and Pointers","track":"ReturnType in C++","text":"# Custom Structs and Pointers In DSA, returning pointers to custom structs is essential for problems involving Linked Lists and Trees. ## 1. Custom Struct (`Node`) Defining a stand","url":"./notes/returntype-in-c-custompointers/index.html"},{"title":"Linear Containers and Strings","track":"ReturnType in C++","text":"# Linear Containers and Strings Documentation for returning strings and other linear data structures in C++. ## 1. Returning `string` Very common in string manipulation, parsing, a","url":"./notes/returntype-in-c-linearcontainers/index.html"},{"title":"Returning Maps and Unordered Maps","track":"ReturnType in C++","text":"# Returning Maps and Unordered Maps Maps are used when a function needs to return a frequency count or a mapping between two sets of values. ## 1. Returning `unordered_map<T1, T2>`","url":"./notes/returntype-in-c-maps/index.html"},{"title":"Returning Pairs and Vectors of Pairs","track":"ReturnType in C++","text":"# Returning Pairs and Vectors of Pairs Pairs are useful for grouping two related values together without creating a custom struct. ## 1. Returning a Pair (`pair<T1, T2>`) Used when","url":"./notes/returntype-in-c-pairs/index.html"},{"title":"Basic Primitive Return Types","track":"ReturnType in C++","text":"# Basic Primitive Return Types Primitive types are the building blocks of C++ programming. They are simple, lightweight, and used for returning single values. ## 1. Return Integer ","url":"./notes/returntype-in-c-primitivetypes/index.html"},{"title":"Returning Sets in C++","track":"ReturnType in C++","text":"# Returning Sets in C++ Sets are used when you need to return a collection of unique elements, either ordered or unordered. ## 1. Returning `set<T>` Used when you need the returned","url":"./notes/returntype-in-c-sets/index.html"},{"title":"C++ Function Return Types for DSA","track":"ReturnType in C++","text":"# C++ Function Return Types for DSA This directory contains a comprehensive guide to understanding and using various function return types in C++ for Data Structures and Algorithms","url":"./notes/returntype-in-c-summary/index.html"},{"title":"Returning Vectors in C++","track":"ReturnType in C++","text":"# Returning Vectors in C++ Vectors are the most commonly used dynamic array structures in C++ DSA problems. They allow returning multiple elements efficiently. ## 1. Returning 1D V","url":"./notes/returntype-in-c-vectors/index.html"},{"title":"Returning Nothing (Void Type)","track":"ReturnType in C++","text":"# Returning Nothing (Void Type) The `void` keyword is used when a function performs an action but doesn't need to return a value to the caller. ## 1. The `void` Return Type Commonl","url":"./notes/returntype-in-c-voidtype/index.html"},{"title":"Graph Traversal Templates (BFS & DFS)","track":"templates","text":"# Graph Traversal Templates (BFS & DFS) These are the most common patterns used for exploring graphs and grids in DSA. ## 1. BFS (Breadth-First Search) BFS is perfect for finding t","url":"./notes/templates-graphtraversal/index.html"},{"title":"Search and Pointer Templates","track":"templates","text":"# Search and Pointer Templates Commonly used for efficient searching and linear array manipulations. ## 1. Binary Search Template Used on sorted arrays to find an element in $O(\\lo","url":"./notes/templates-searchandpointers/index.html"},{"title":"Sliding Window and Prefix Sum Templates","track":"templates","text":"# Sliding Window and Prefix Sum Templates Essential patterns for optimizing range queries and subarray computations. ## 1. Sliding Window Template Ideal for subarray problems where","url":"./notes/templates-slidingwindowprefixsum/index.html"}];</script>
+  <script src="./assets/site.js"></script>
+</body>
+</html>
